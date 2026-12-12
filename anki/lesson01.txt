@@ -1,0 +1,14 @@
+#separator:tab
+#html:true
+#tags column:3
+はじめまして。	Nice to meet you. (said only the first time you meet someone)	lesson01
+私(わたし)はアビシェークです。	I am Abhishek.<br><br>私 = I<br>は = topic marker (pronounced わ)<br>です = "is / am / are" (polite)	lesson01
+私(わたし)は学生(がくせい)です。	I am a student.<br><br>学生 = student	lesson01
+学生(がくせい)ですか。	Are you a student?<br><br>か at the end turns a sentence into a question.	lesson01
+はい、学生(がくせい)です。	Yes, I am a student.	lesson01
+いいえ、学生(がくせい)じゃないです。	No, I am not a student.<br><br>じゃないです = "is not" (negative of です)	lesson01
+私(わたし)は日本人(にほんじん)じゃないです。	I am not Japanese.<br><br>日本人 = Japanese person (日本 = Japan, 人 = person)	lesson01
+私(わたし)はインド人(じん)です。	I am Indian.<br><br>インド = India, 人 = person	lesson01
+私(わたし)も学生(がくせい)です。	I am a student too.<br><br>も = "also / too". It replaces は.	lesson01
+これは私(わたし)の本(ほん)です。	This is my book.<br><br>これ = this<br>の = connects two nouns, like "'s" (私の = my)<br>本 = book	lesson01
+よろしくおねがいします。	Nice to meet you / I look forward to getting along with you.<br><br>Usually said at the end of an introduction.	lesson01

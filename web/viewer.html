@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body class="viewer">
+<nav>
+  <a href="./">← Index</a>
+  <span id="title"></span>
+  <a id="raw" href="#" target="_blank" rel="noopener">PDF</a>
+</nav>
+<div id="pages"><p class="loading">Loading…</p></div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const file = params.get("file") || "pdf/book.pdf";
+  const title = params.get("title") || "";
+  document.getElementById("title").textContent = title;
+  document.title = title || "Japanese Notes";
+  document.getElementById("raw").href = file;
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  const container = document.getElementById("pages");
+  let pdfDoc = null;
+  let lastWidth = 0;
+
+  async function render() {
+    const width = Math.min(container.clientWidth, 900);
+    if (!pdfDoc || Math.abs(width - lastWidth) < 20) return;
+    lastWidth = width;
+    container.innerHTML = "";
+    const ratio = window.devicePixelRatio || 1;
+    for (let i = 1; i <= pdfDoc.numPages; i++) {
+      const page = await pdfDoc.getPage(i);
+      const base = page.getViewport({ scale: 1 });
+      const scale = width / base.width;
+      const vp = page.getViewport({ scale: scale * ratio });
+      const canvas = document.createElement("canvas");
+      canvas.width = vp.width;
+      canvas.height = vp.height;
+      canvas.style.width = width + "px";
+      canvas.style.height = (vp.height / ratio) + "px";
+      container.appendChild(canvas);
+      await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+    }
+  }
+
+  // The cache-busting query makes the browser fetch the newest PDF after each update.
+  pdfjsLib.getDocument(file + "?v=" + Date.now()).promise
+    .then(doc => { pdfDoc = doc; render(); })
+    .catch(() => { container.innerHTML = '<p class="loading">Could not load this lesson.</p>'; });
+
+  let timer;
+  window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(render, 250); });
+</script>
+</body>
+</html>
