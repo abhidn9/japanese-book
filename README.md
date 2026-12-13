@@ -1,16 +1,18 @@
 # 日本語ノート · Japanese Notes
 
-Japanese lessons as a LaTeX book, published as a small website.
+Japanese lessons as a small website: https://abhidn9.github.io/japanese-book/
 
-- `lessons/lessonNN.tex`: one file per lesson. The first lines hold `% title:` and `% date:`.
+- `lessons/lessonNN.html`: one file per lesson, holding only the lesson content.
+  The first lines hold `<!-- title: ... -->` and `<!-- date: ... -->`.
+  Furigana use plain HTML: `<ruby>漢字<rt>かんじ</rt></ruby>`.
 - `anki/lessonNN.txt`: Anki sentence cards for that lesson (import with File → Import).
-- `preamble.tex`: shared layout. `\ruby{漢字}{かんじ}` prints the reading above the kanji.
-- `web/`: the index page template, the in-browser PDF viewer, and styles.
-- `build.py`: compiles every lesson and the full book with XeLaTeX and writes the website to `site/`.
+- `web/style.css`: the look of every page.
+- `build.py`: builds `site/` with the index, one page per lesson, and `book.html`
+  (every lesson on one page). Japanese text is wrapped automatically so it prints larger.
 
-Every push to `main` rebuilds everything and publishes it with GitHub Pages.
+Every push to `main` rebuilds the site and publishes it with GitHub Pages.
 
-Build locally (needs XeLaTeX and the Noto CJK fonts):
+Build locally (only needs Python 3):
 
 ```
 python3 build.py

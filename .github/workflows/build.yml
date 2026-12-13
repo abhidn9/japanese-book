@@ -1,4 +1,4 @@
-name: Build book and website
+name: Build website
 
 on:
   push:
@@ -17,37 +17,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    outputs:
-      built: ${{ steps.build.outcome }}
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install XeLaTeX and Japanese fonts
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y \
-            texlive-xetex texlive-latex-base texlive-latex-recommended \
-            texlive-latex-extra texlive-fonts-recommended texlive-pictures \
-            fonts-noto-cjk fonts-noto-cjk-extra fonts-lmodern
-          fc-cache -f
-          fc-list :lang=ja family | sort -u
-
-      - name: Build PDFs and site
-        id: build
-        continue-on-error: true
-        run: |
-          set -o pipefail
-          python3 build.py 2>&1 | tee build-output.txt
-
-      # If the build fails, publish the logs instead so the error can be read on the site.
-      - name: Publish logs on failure
-        if: steps.build.outcome == 'failure'
-        run: |
-          mkdir -p site
-          cp build-output.txt site/build-output.txt
-          cp build/*.log site/ 2>/dev/null || true
-          echo '<p>Build failed. See <a href="build-output.txt">build-output.txt</a>.</p>' > site/index.html
-
+      - name: Build site
+        run: python3 build.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
@@ -61,6 +34,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-      - name: Fail if the book did not build
-        if: needs.build.outputs.built == 'failure'
-        run: exit 1

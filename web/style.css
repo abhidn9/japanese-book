@@ -1,54 +1,119 @@
 :root {
   --accent: #b8323c;
   --ink: #222;
-  --muted: #777;
+  --muted: #6f6f6f;
   --line: #e7e1dc;
   --paper: #fbf8f5;
+  --ex-bg: #f5ede6;
+  --note-bg: #edf2f7;
+  --serif: "Noto Serif JP", "Noto Serif CJK JP", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --sans: "Noto Sans JP", "Noto Sans CJK JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.75;
   color: var(--ink);
   background: var(--paper);
 }
-a { color: inherit; text-decoration: none; }
+a { color: var(--accent); text-decoration: none; }
 
-/* Index page */
-.index { max-width: 640px; margin: 0 auto; padding: 40px 20px 60px; }
-header h1 { margin: 0; font-size: 2.4rem; color: var(--accent); letter-spacing: 0.05em; }
-header .sub { margin: 4px 0 28px; color: var(--muted); }
-.book {
+/* Japanese text is printed larger than the English around it. */
+.ja { font-size: 1.25em; }
+ruby { ruby-position: over; }
+rt { font-size: 0.55em; color: var(--accent); font-family: var(--sans); }
+
+/* ---------- Top bar ---------- */
+nav.top {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 18px; background: rgba(255,255,255,0.95);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans); font-size: 0.95rem; font-weight: 500;
+}
+
+/* ---------- Lesson pages ---------- */
+main.lesson { max-width: 720px; margin: 0 auto; padding: 28px 20px 60px; }
+.kicker {
+  margin: 12px 0 0; font-family: var(--sans); font-weight: 700;
+  color: var(--accent); font-size: 0.95rem; letter-spacing: 0.04em;
+}
+.lesson-title {
+  margin: 0 0 18px; font-family: var(--sans); font-weight: 700;
+  color: var(--accent); font-size: 2.1rem; line-height: 1.25;
+}
+main.lesson h2 { font-family: var(--sans); font-size: 1.35rem; margin: 2.2em 0 0.4em; line-height: 1.4; }
+main.lesson h3 { font-family: var(--sans); font-size: 1.1rem; margin: 1.6em 0 0.3em; }
+main.lesson ul, main.lesson ol { padding-left: 1.4em; }
+main.lesson li { margin: 0.3em 0; }
+
+.pattern { text-align: center; margin: 18px 0; }
+.pattern .jp { font-size: 1.6rem; margin: 0; }
+.pattern .en { color: var(--muted); margin: 0; }
+
+.ex {
+  background: var(--ex-bg); border-radius: 8px;
+  padding: 12px 16px; margin: 12px 0;
+}
+.ex .jp { font-size: 1.3rem; margin: 0; line-height: 2.1; }
+.ex .en { color: var(--muted); margin: 2px 0 0; }
+
+aside.note {
+  background: var(--note-bg); border-radius: 8px;
+  padding: 12px 16px; margin: 16px 0;
+}
+aside.note h4 { margin: 0 0 4px; font-family: var(--sans); font-size: 1rem; }
+aside.note p { margin: 0.4em 0; }
+
+table { border-collapse: collapse; margin: 16px 0; width: 100%; font-size: 0.97rem; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+thead th { font-family: var(--sans); font-weight: 700; border-bottom: 2px solid var(--ink); }
+
+nav.pager {
+  display: flex; justify-content: space-between; margin-top: 48px; padding-top: 16px;
+  border-top: 1px solid var(--line); font-family: var(--sans); font-weight: 500;
+}
+
+/* ---------- Full book ---------- */
+.book-title { text-align: center; margin: 24px 0 8px; }
+.book-title h1 { margin: 0; color: var(--accent); font-family: var(--sans); font-size: 2rem; }
+.book-title p { margin: 0; color: var(--muted); font-family: var(--sans); }
+#contents h2 { font-family: var(--sans); }
+main.lesson .toc { list-style: none; padding: 0; }
+.toc a { display: flex; gap: 14px; padding: 10px 4px; border-bottom: 1px solid var(--line); color: var(--ink); font-family: var(--sans); }
+.toc .num, .lessons .num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.chapter { padding-top: 40px; margin-top: 40px; border-top: 3px solid var(--accent); scroll-margin-top: 50px; }
+#contents { scroll-margin-top: 60px; }
+.to-top { text-align: right; font-family: var(--sans); font-size: 0.9rem; }
+
+/* ---------- Index page ---------- */
+.index { max-width: 640px; margin: 0 auto; padding: 40px 20px 60px; font-family: var(--sans); }
+.index header h1 { margin: 0; font-size: 2.4rem; color: var(--accent); letter-spacing: 0.05em; line-height: 1.2; }
+.index header h1 .ja { font-size: 1em; }
+.index .sub { margin: 4px 0 28px; color: var(--muted); }
+.book-link {
   display: flex; justify-content: space-between; align-items: center;
   padding: 16px 18px; border-radius: 10px; background: var(--accent); color: #fff;
-  font-weight: 600; font-size: 1.05rem;
+  font-weight: 700; font-size: 1.05rem;
 }
-h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 32px 0 8px; }
+.label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin: 32px 0 8px; }
 .lessons { list-style: none; margin: 0; padding: 0; }
-.lessons li {
-  display: flex; align-items: center; gap: 10px;
-  border-bottom: 1px solid var(--line);
-}
-.lesson { flex: 1; display: flex; align-items: baseline; gap: 14px; padding: 14px 4px; }
-.lesson:hover .title { color: var(--accent); }
-.num { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; }
-.title { flex: 1; font-weight: 500; }
-.date { color: var(--muted); font-size: 0.85rem; }
+.lessons li { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); }
+.lesson-link { flex: 1; display: flex; align-items: baseline; gap: 14px; padding: 14px 4px; color: var(--ink); }
+.lesson-link .title { flex: 1; font-weight: 500; }
+.lesson-link .date { color: var(--muted); font-size: 0.85rem; }
 .anki {
-  font-size: 0.8rem; padding: 5px 10px; border: 1px solid var(--line);
-  border-radius: 999px; color: var(--muted); white-space: nowrap; background: #fff;
+  font-family: var(--sans); font-size: 0.8rem; padding: 5px 10px; border: 1px solid var(--line);
+  border-radius: 999px; color: var(--muted); white-space: nowrap; background: #fff; font-weight: 500;
 }
 .anki:hover { border-color: var(--accent); color: var(--accent); }
-.foot { margin-top: 28px; font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+.foot { margin-top: 28px; font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
 
-/* Viewer page */
-.viewer nav {
-  position: sticky; top: 0; z-index: 1;
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); font-size: 0.95rem;
+@media (max-width: 480px) {
+  body { font-size: 17px; }
+  .lesson-link .date { display: none; }
+  .lesson-title { font-size: 1.8rem; }
 }
-.viewer nav a { color: var(--accent); font-weight: 600; }
-.viewer nav span { flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#pages { padding: 16px 8px 40px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-#pages canvas { background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.12); max-width: 100%; }
-.loading { color: var(--muted); }
