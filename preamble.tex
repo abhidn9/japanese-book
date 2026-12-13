@@ -16,6 +16,27 @@
 \setsansfont{Noto Sans CJK JP}
 \setmonofont{Noto Sans Mono CJK JP}
 
+% ---------- Larger Japanese text ----------
+% Kanji have many strokes, so Japanese characters are printed 25% larger than
+% the English text around them. XeTeX switches font automatically whenever it
+% meets a Japanese character, so lessons do not need any special markup.
+\newfontfamily\cjkserif{Noto Serif CJK JP}[Scale=1.25]
+\newfontfamily\cjksans{Noto Sans CJK JP}[Scale=1.25]
+\makeatletter
+\newcommand{\cjkswitch}{%
+  \edef\cjk@fam{\f@family}\edef\cjk@sf{\sfdefault}%
+  \ifx\cjk@fam\cjk@sf\cjksans\else\cjkserif\fi}
+\makeatother
+\XeTeXinterchartokenstate=1
+\newXeTeXintercharclass\cjkclass
+\count255="3000 \loop\ifnum\count255<"3100 \XeTeXcharclass\count255=\cjkclass \advance\count255 by 1 \repeat % punctuation, hiragana, katakana
+\count255="4E00 \loop\ifnum\count255<"A000 \XeTeXcharclass\count255=\cjkclass \advance\count255 by 1 \repeat % kanji
+\count255="FF00 \loop\ifnum\count255<"FFF0 \XeTeXcharclass\count255=\cjkclass \advance\count255 by 1 \repeat % full-width forms
+\XeTeXinterchartoks 0 \cjkclass = {\begingroup\cjkswitch}
+\XeTeXinterchartoks 4095 \cjkclass = {\begingroup\cjkswitch}
+\XeTeXinterchartoks \cjkclass 0 = {\endgroup}
+\XeTeXinterchartoks \cjkclass 4095 = {\endgroup}
+
 % Let XeTeX break lines between Japanese characters (Japanese has no spaces).
 \XeTeXlinebreaklocale "ja"
 \XeTeXlinebreakskip=0pt plus 1pt
@@ -48,7 +69,7 @@
   \leavevmode
   \begingroup
   \setbox0=\hbox{#1}%
-  \setbox2=\hbox{{\fontsize{0.5em}{0.5em}\selectfont\color{accent}#2}}%
+  \setbox2=\hbox{{\fontsize{0.6em}{0.6em}\selectfont\color{accent}#2}}%
   \vbox{\offinterlineskip
     \hbox to \wd0{\hss\box2\hss}%
     \kern 1.5pt
