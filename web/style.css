@@ -117,3 +117,16 @@ main.lesson .toc { list-style: none; padding: 0; }
   .lesson-link .date { display: none; }
   .lesson-title { font-size: 1.8rem; }
 }
+
+/* ---------- Send to Anki ---------- */
+.anki-box { margin-top: 32px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+#anki-sync {
+  font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer;
+  padding: 10px 16px; border-radius: 8px; border: 2px solid var(--accent);
+  background: #fff; color: var(--accent);
+}
+#anki-sync:hover { background: var(--accent); color: #fff; }
+#anki-sync:disabled { opacity: 0.6; cursor: wait; }
+.anki-status { margin: 10px 0 0; font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+.anki-status.ok { color: #2f7a3e; }
+.anki-status.error { color: var(--accent); }

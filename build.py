@@ -13,6 +13,7 @@ Output:
     site/anki/*.txt        Anki card files
 """
 import html
+import json
 import re
 import shutil
 import sys
@@ -148,9 +149,15 @@ def build_index(lessons: list[dict]) -> str:
 <ul class="lessons">
 {rows}
 </ul>
-<p class="foot">To add cards: download the file, then in Anki use File → Import.
-Importing a file again only updates cards you already have.</p>
-</main>"""
+<section class="anki-box">
+<button id="anki-sync" type="button">Send all cards to Anki</button>
+<p id="anki-status" class="anki-status">Works on your laptop while Anki desktop is open, with the AnkiConnect add-on installed.
+Adds new cards and updates changed ones. Safe to press any time.</p>
+</section>
+<p class="foot">Or add cards by hand: download a file, then in Anki use File → Import.
+Your phone gets the cards through AnkiWeb sync.</p>
+</main>
+<script src="anki-sync.js"></script>"""
     return page("日本語ノート · Japanese Notes", content, "index-page")
 
 
@@ -163,6 +170,7 @@ def main() -> None:
     shutil.rmtree(SITE, ignore_errors=True)
     (SITE / "anki").mkdir(parents=True)
     shutil.copy(WEB / "style.css", SITE / "style.css")
+    shutil.copy(WEB / "anki-sync.js", SITE / "anki-sync.js")
 
     for i, lesson in enumerate(lessons):
         prev = lessons[i - 1] if i > 0 else None
@@ -173,6 +181,10 @@ def main() -> None:
         if lesson["anki"]:
             shutil.copy(ANKI / f'{lesson["stem"]}.txt', SITE / "anki")
         print(f'built {lesson["stem"]}: {lesson["title"]}')
+
+    # List of card files for the "Send all cards to Anki" button.
+    anki_files = [f'{l["stem"]}.txt' for l in lessons if l["anki"]]
+    (SITE / "anki" / "index.json").write_text(json.dumps(anki_files), encoding="utf-8")
 
     (SITE / "book.html").write_text(build_book(lessons), encoding="utf-8")
     (SITE / "index.html").write_text(build_index(lessons), encoding="utf-8")
