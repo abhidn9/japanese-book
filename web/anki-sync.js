@@ -78,7 +78,7 @@
               deckName: DECK,
               modelName: MODEL,
               fields: { Front: card.front, Back: card.back },
-              tags: card.tag ? [card.tag] : [],
+              tags: card.tag ? card.tag.split(/\s+/) : [],
               options: { allowDuplicate: false },
             },
           });

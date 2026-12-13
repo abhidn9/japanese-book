@@ -12,3 +12,15 @@
 私(わたし)も学生(がくせい)です。	I am a student too.<br><br>も = "also / too". It replaces は.	lesson01
 これは私(わたし)の本(ほん)です。	This is my book.<br><br>これ = this<br>の = possessive, like "'s" (私の = my)<br>本 = book	lesson01
 よろしくおねがいします。	Nice to meet you / I look forward to getting along with you.<br><br>Usually said at the end of an introduction.	lesson01
+これは日本(にほん)の本(ほん)です。	This is a Japanese book. / This is a book from Japan.<br><br>日本の本 = A の B, where A says where B is from	lesson01 extra
+これは私(わたし)の本(ほん)じゃないです。	This is not my book.	lesson01 extra
+日本人(にほんじん)ですか。	Are you Japanese?<br><br>No word for "you": it is clear from the situation.	lesson01 extra
+いいえ、日本人(にほんじん)じゃないです。インド人(じん)です。	No, I am not Japanese. I am Indian.	lesson01 extra
+私(わたし)も日本人(にほんじん)じゃないです。	I am not Japanese either.<br><br>も with a negative sentence means "not ... either".	lesson01 extra
+これは学生(がくせい)の本(ほん)ですか。	Is this the student's book?	lesson01 extra
+はい、学生(がくせい)の本(ほん)です。	Yes, it is the student's book.	lesson01 extra
+アメリカ人(じん)ですか。	Are you American?<br><br>アメリカ = America	lesson01 extra
+私(わたし)は日本(にほん)の学生(がくせい)です。	I am a student in Japan. / I am a Japanese student.	lesson01 extra
+これも本(ほん)です。	This is a book too.	lesson01 extra
+これも私(わたし)の本(ほん)です。	This is my book too.	lesson01 extra
+はじめまして。ケンです。日本人(にほんじん)です。	Nice to meet you. I am Ken. I am Japanese.<br><br>ケン = Ken (a name)	lesson01 extra
