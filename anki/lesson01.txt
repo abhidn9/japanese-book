@@ -10,5 +10,5 @@
 私(わたし)は日本人(にほんじん)じゃないです。	I am not Japanese.<br><br>日本人 = Japanese person (日本 = Japan, 人 = person)	lesson01
 私(わたし)はインド人(じん)です。	I am Indian.<br><br>インド = India, 人 = person	lesson01
 私(わたし)も学生(がくせい)です。	I am a student too.<br><br>も = "also / too". It replaces は.	lesson01
-これは私(わたし)の本(ほん)です。	This is my book.<br><br>これ = this<br>の = connects two nouns, like "'s" (私の = my)<br>本 = book	lesson01
+これは私(わたし)の本(ほん)です。	This is my book.<br><br>これ = this<br>の = possessive, like "'s" (私の = my)<br>本 = book	lesson01
 よろしくおねがいします。	Nice to meet you / I look forward to getting along with you.<br><br>Usually said at the end of an introduction.	lesson01
