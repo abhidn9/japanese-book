@@ -130,3 +130,20 @@ main.lesson .toc { list-style: none; padding: 0; }
 .anki-status { margin: 10px 0 0; font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
 .anki-status.ok { color: #2f7a3e; }
 .anki-status.error { color: var(--accent); }
+
+/* ---------- Lesson extras ---------- */
+.small { font-size: 0.88rem; color: var(--muted); }
+.distance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+.zone { border-radius: 8px; padding: 10px 6px; text-align: center; }
+.zone p { margin: 0; }
+.zone .who { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); line-height: 1.3; min-height: 2.6em; }
+.zone .word { font-size: 1.6rem; font-weight: 600; }
+.zone .en { font-size: 0.85rem; color: var(--muted); line-height: 1.3; }
+.near-me { background: #f6e3e4; }
+.near-you { background: #e5eef6; }
+.far { background: #ececec; }
+.chat { display: flex; flex-direction: column; gap: 8px; margin: 16px 0 6px; }
+.chat p { margin: 0; padding: 8px 14px; border-radius: 16px; max-width: 85%; line-height: 2.1; }
+.chat .them { background: #fff; border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
+.chat .me { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+.chat .me rt { color: #fde7e8; }

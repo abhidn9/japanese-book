@@ -1,0 +1,28 @@
+#separator:tab
+#html:true
+#tags column:3
+これは本(ほん)です。	This is a book. (near me)<br><br>これ = this (near the speaker)	lesson02
+それは時計(とけい)です。	That is a watch. (near you)<br><br>それ = that (near the listener)<br>時計 = watch, clock	lesson02
+あれは日本(にほん)の本(ほん)です。	That (over there) is a Japanese book.<br><br>あれ = that (far from both people)	lesson02
+それは何(なん)ですか。	What is that?<br><br>何 = what (read なん before です)	lesson02
+あれは何(なん)ですか。	What is that (over there)?	lesson02
+これは日本語(にほんご)で何(なん)ですか。	What is this in Japanese?<br><br>日本語 = Japanese language<br>で = in (a language)	lesson02
+この本(ほん)は私(わたし)のです。	This book is mine.<br><br>この + noun = this ~<br>私のです = it's mine (the noun after の is dropped)	lesson02
+あの人(ひと)はだれですか。	Who is that person?<br><br>あの + noun = that ~ (over there)<br>人 = person (read ひと on its own)<br>だれ = who	lesson02
+これはだれの本(ほん)ですか。	Whose book is this?<br><br>だれの = whose	lesson02
+ケンさんの本(ほん)です。	It's Ken's book.<br><br>さん = polite ending for other people's names	lesson02
+それはスマホですか。はい、そうです。	Is that a smartphone? Yes, that's right.<br><br>そうです = that's right	lesson02
+お名前(なまえ)は何(なん)ですか。	What is your name?<br><br>名前 = name<br>お = makes it polite (only for other people's names)	lesson02
+私(わたし)の名前(なまえ)はアビシェークです。	My name is Abhishek.	lesson02
+この時計(とけい)は私(わたし)のです。	This watch is mine.	lesson02 extra
+その本(ほん)はだれのですか。	Whose is that book?<br><br>だれのですか = whose is it? (noun dropped after の)	lesson02 extra
+あの人(ひと)は日本人(にほんじん)ですか。	Is that person Japanese?	lesson02 extra
+あの人(ひと)は学生(がくせい)じゃないです。	That person is not a student.	lesson02 extra
+これはパソコンです。	This is a computer.<br><br>パソコン = computer (PC)	lesson02 extra
+このパソコンは私(わたし)のじゃないです。	This computer is not mine.	lesson02 extra
+ケンさんは学生(がくせい)ですか。はい、そうです。	Is Ken a student? Yes, that's right.	lesson02 extra
+あの人(ひと)の名前(なまえ)は何(なん)ですか。	What is that person's name?	lesson02 extra
+それも日本(にほん)の時計(とけい)ですか。	Is that a Japanese watch too?	lesson02 extra
+これは日本語(にほんご)の本(ほん)です。	This is a Japanese-language book. (a book written in Japanese)	lesson02 extra
+だれのスマホですか。	Whose smartphone is it?	lesson02 extra
+いいえ、私(わたし)のスマホじゃないです。	No, it's not my smartphone.	lesson02 extra
